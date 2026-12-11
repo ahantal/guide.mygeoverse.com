@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://guide.mygeoverse.com/assets/img/guide/IMAGE_1.jpg">
 <link rel="icon" href="/assets/img/mgv-logo-footer.webp">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<link rel="stylesheet" href="/assets/css/style.css?v=20261210b">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261211">
 <link rel="stylesheet" href="/assets/css/tr.css">
 </head>
 <body>
@@ -335,7 +335,12 @@
         <a class="mgv-foot-logo" href="https://www.mygeoverse.com"><img src="/assets/img/mgv-logo-white.png" alt="MyGeoVerse" width="250" height="40"></a>
         <div class="mgv-foot-news">
           <h3>Join Our Newsletter - Stay in touch</h3>
-          <form class="mgv-news-form" novalidate>
+          <form class="mgv-news-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+            <input type="hidden" name="access_key" value="48c8f26b-a849-45c8-a60e-86fddb95cc0a">
+            <input type="hidden" name="subject" value="New newsletter signup (Guide)">
+            <input type="hidden" name="from_name" value="MyGeoVerse Guide newsletter">
+            <input type="hidden" name="source" value="Guide">
+            <input type="checkbox" name="botcheck" class="mgv-news-botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
             <input type="text" name="name" placeholder="Name" aria-label="Name">
             <input type="email" name="email" placeholder="Email" aria-label="Email" required>
             <button type="submit">Join</button>
@@ -390,6 +395,6 @@
   </div>
 </div>
 
-<script src="/assets/js/tr.js"></script>
+<script src="/assets/js/tr.js?v=20261211"></script>
 </body>
 </html>

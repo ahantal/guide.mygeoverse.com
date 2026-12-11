@@ -23,10 +23,30 @@ document.addEventListener("DOMContentLoaded", () => {
   modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) closeModal(); });
 
-  // Footer newsletter: same state as the English site (not connected yet)
+  // Footer newsletter: Web3Forms, same as the English site; success shown only after Web3Forms confirms
   const news = document.querySelector(".mgv-news-form");
-  if (news) news.addEventListener("submit", (e) => {
+  if (news) news.addEventListener("submit", async (e) => {
     e.preventDefault();
-    document.querySelector(".mgv-news-note").textContent = "Newsletter signup is not connected yet.";
+    const note = document.querySelector(".mgv-news-note");
+    const email = news.elements.email;
+    if (!email.value.trim() || !email.checkValidity()) {
+      note.textContent = "Please enter a valid email address.";
+      email.focus();
+      return;
+    }
+    const button = news.querySelector('button[type="submit"]');
+    button.disabled = true;
+    note.textContent = "Sending...";
+    try {
+      const res = await fetch(news.action, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(news) });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.message || "Submission failed");
+      news.reset();
+      note.textContent = "Thank you! You're subscribed to the MyGeoVerse newsletter.";
+    } catch (err) {
+      note.textContent = "Sorry, we couldn't sign you up. Please try again in a moment.";
+    } finally {
+      button.disabled = false;
+    }
   });
 });

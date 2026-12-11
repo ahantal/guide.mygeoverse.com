@@ -506,6 +506,8 @@ footer.mgv { color: #fff; font-size: 16px; }
 .mgv-news-form button { background: var(--mgv-orange); color: #fff; border: 0; border-radius: 3px; font: inherit; font-size: 16px; cursor: pointer; }
 .mgv-news-form button:hover { background: var(--mgv-orange-dark); }
 .mgv-news-note { font-size: 0.85rem; color: #cfdde9; margin: 10px 0 0; min-height: 1.2em; }
+.mgv-news-form .mgv-news-botcheck { display: none; } /* Web3Forms spam trap */
+.mgv-news-form button:disabled { opacity: 0.7; cursor: wait; }
 .mgv-foot-xrm { margin-top: 26px; display: inline-flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; }
 .mgv-foot-xrm img { width: 61px; height: auto; }
 /* footer brand row: XR Masters + OnSiteViewer, as on www.mygeoverse.com (OSV logo file used unchanged, not linked) */
